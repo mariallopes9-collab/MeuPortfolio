@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maria Luiza Amorim — Beyond code, through the lens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --navy:#030a1a; --navy2:#081a38; --blue:#1d5f94; --glow:#6fb3e6;
+  --silver:#c9d3df; --white:#eef2f6; --muted:#8fa1b5;
+  --card:rgba(255,255,255,.045); --line:rgba(201,211,223,.16);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--navy);color:var(--white);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+/* aurora de fundo */
+.aurora{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(60% 50% at 75% 15%,rgba(111,179,230,.38),transparent 70%),
+  radial-gradient(70% 60% at 20% 85%,rgba(29,95,148,.45),transparent 70%),
+  linear-gradient(160deg,var(--navy),var(--navy2) 60%,var(--navy));
+  animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.15) translate(-2%,2%);filter:hue-rotate(8deg)}}
+/* granulado (grain) */
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#dust{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 5vw 14px;backdrop-filter:blur(14px);background:rgba(3,10,26,.45);border-bottom:1px solid var(--line)}
+nav b{font-family:'Space Grotesk',sans-serif;letter-spacing:.12em;font-size:.85rem}
+nav div{display:flex;gap:22px}
+nav a{color:var(--silver);text-decoration:none;font-size:.82rem;transition:.3s}
+nav a:hover{color:#fff;text-shadow:0 0 12px var(--glow)}
+@media(max-width:600px){nav div{gap:12px}nav b{display:none}}
+
+section{padding:110px 6vw;max-width:1100px;margin:auto}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.avatar{width:230px;height:230px;border-radius:50%;border:3px solid var(--white);margin-bottom:28px;
+  background:linear-gradient(135deg,var(--blue),var(--navy2)) center/cover;box-shadow:0 0 50px rgba(111,179,230,.45);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+h1{font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1;font-size:clamp(2.6rem,9vw,6rem)}
+h1 small{display:block;font-weight:600;font-size:.55em;background:linear-gradient(180deg,#fff,var(--silver) 60%,#6c7b8c);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.15em}
+h1 span{text-shadow:0 0 40px rgba(111,179,230,.5)}
+.sub{margin-top:26px;color:var(--silver);letter-spacing:.2em;font-size:.78rem;text-transform:uppercase}
+.btns{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{padding:12px 26px;border-radius:99px;border:1px solid var(--line);color:var(--white);text-decoration:none;font-size:.85rem;backdrop-filter:blur(8px);background:var(--card);transition:.35s}
+.btn:hover{border-color:var(--glow);box-shadow:0 0 28px rgba(111,179,230,.4);transform:translateY(-3px)}
+.btn.main{background:linear-gradient(135deg,var(--blue),#0c3a64);border-color:transparent}
+
+h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:700;margin-bottom:12px;
+  background:linear-gradient(90deg,#fff,var(--silver));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:var(--glow);letter-spacing:.3em;font-size:.7rem;text-transform:uppercase;margin-bottom:8px}
+.about p{max-width:680px;color:var(--silver);font-size:1.05rem;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{padding:6px 16px;border:1px solid var(--line);border-radius:99px;font-size:.78rem;color:var(--silver);background:var(--card)}
+
+.projects{display:grid;gap:26px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{padding:32px;border-radius:24px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(14px);transition:.4s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:-1px;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(111,179,230,.18),transparent 60%);opacity:0;transition:.4s}
+.card:hover{transform:translateY(-6px);border-color:rgba(111,179,230,.5)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.tag{display:inline-block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--glow);border:1px solid rgba(111,179,230,.35);padding:3px 12px;border-radius:99px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;margin:16px 0 10px}
+.card p{color:var(--silver);font-size:.93rem}
+.card .login{margin-top:16px;font-size:.78rem;color:var(--muted);border-left:2px solid var(--blue);padding-left:12px}
+.card .btn{display:inline-block;margin-top:22px}
+
+/* mural de fotos */
+.mural{margin-top:36px;columns:3 220px;column-gap:16px}
+.photo{display:block;position:relative;margin-bottom:16px;border-radius:18px;overflow:hidden;break-inside:avoid;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(29,95,148,.35),rgba(8,26,56,.6));transition:.5s}
+.photo img{width:100%;display:block;transition:.6s}
+.photo.empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem;text-align:center;padding:12px}
+.photo:hover{transform:scale(1.03) rotate(-.6deg);box-shadow:0 0 40px rgba(111,179,230,.35);z-index:2}
+.photo:hover img{filter:brightness(1.1) saturate(1.1)}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;font-size:.78rem;background:linear-gradient(transparent,rgba(3,10,26,.9));opacity:0;transition:.4s}
+.photo:hover .cap{opacity:1}
+
+footer{text-align:center;padding:90px 6vw 60px;color:var(--muted);font-size:.8rem}
+footer h2{font-size:clamp(1.6rem,6vw,3rem)}
+footer .btns{margin:26px 0 40px}
+
+/* animação de entrada */
+.reveal{opacity:0;transform:translateY(34px);filter:blur(6px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="grain"></div><canvas id="dust"></canvas>
+
+<nav><b>MARIA LUIZA AMORIM RUAS LOPES</b>
+  <div><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#fotografia">Fotografia</a><a href="#contato">Contato</a></div>
+</nav>
+
+<section class="hero" id="topo">
+  <div class="avatar" id="avatar"></div>
+  <h1 class="reveal"><small>Beyond code,</small><span>through the lens</span></h1>
+  <p class="sub reveal">Maria Luiza Amorim · Técnico em Desenvolvimento de Sistemas</p>
+  <div class="btns reveal">
+    <a class="btn main" href="#projetos">Ver projetos</a>
+    <a class="btn" href="#fotografia">Ver fotografias</a>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <p class="eyebrow reveal">Sobre mim</p>
+  <h2 class="reveal">Código de dia, lente a todo momento.</h2>
+  <p class="reveal" id="bio"></p>
+  <div class="chips reveal" id="chips"></div>
+</section>
+
+<section id="projetos">
+  <p class="eyebrow reveal">Projetos</p>
+  <h2 class="reveal">Ideias que saíram do papel</h2>
+  <div class="projects" id="projectList"></div>
+</section>
+
+<section id="fotografia">
+  <p class="eyebrow reveal">Fotografia &amp; vídeo</p>
+  <h2 class="reveal">Eternizar é a minha forma de criar</h2>
+  <p class="reveal" style="color:var(--silver);max-width:620px" id="photoText"></p>
+  <div class="mural" id="mural"></div>
+  <div class="btns reveal"><a class="btn main" id="instaBtn" target="_blank" rel="noopener">Ver mais no Instagram</a></div>
+</section>
+
+<footer id="contato">
+  <h2 class="reveal">Vamos criar algo juntos?</h2>
+  <div class="btns reveal" id="contactBtns"></div>
+  <p>© 2026 Maria Luiza Amorim</p>
+</footer>
+
+<script>
+
+const PERFIL = {
+  nome: "Maria Luiza Amorim",
+  foto: "img/perfil.jpg",  
+  bio: "Formada em Desenvolvimento de Sistemas pelo SENAI Nami Jafet (2026). Gosto de transformar problemas reais em sistemas que funcionam, e de transformar momentos reais em lembranças que ficam. Código e fotografia se encontram na mesma coisa: olhar com atenção.",
+  habilidades: ["HTML", "CSS", "PowerBi", "Fotografia", "LightRoom", "Java Script"],
+  instagram: "https://www.instagram.com/maluulopesss/",
+  linkedin: "https://www.linkedin.com/in/marialuizaamorimm/",
+  email: "lopesluizaw@gmail.com",
+  textoFotos: "A fotografia é o que faz minha criatividade fluir. Registrei pessoas, lugares e eventos em vários estados, e o que mais amo é o prazer de eternizar lembranças."
+};
+
+const PROJETOS = [
+  {
+    nome: "EcoMáquinas",
+    tag: "GrandPrix SENAI 2026 · Desafio Schneider",
+    texto: "Projeto vencedor do GrandPrix SENAI 2026. Com uma dinâmica parecida com a do meu TCC, calcula a emissão de gás carbônico gerada por uma máquina, identificada por uma simulação de IA a partir de uma foto.",
+    link: "https://ecomaquinas-eight.vercel.app/"
+  },
+  {
+    nome: "Majuth Flow",
+    tag: "Desafio de Ideias SENAI 2026",
+    texto: "Sistema de gestão industrial criado para organizar e acompanhar a produção da Multiperfil. Cadastra produtos, monitora lotes, registra pH e densidade, acompanha etapas e gerencia tarefas por checklists, tudo centralizado e com autenticação por reconhecimento facial.",
+    link: "https://mpflow.onrender.com/",
+    login: "Acesso de demonstração: admin@multiperfil.com · senha: admin123"  // apague esta linha para esconder
+  }
+];
+
+/* MURAL DE FOTOS — para cada foto: src = caminho da imagem, post = link do post no Instagram.
+   Para adicionar mais, copie uma linha e cole embaixo. Sem "src" aparece um espaço vazio. */
+const FOTOS = [
+  { src: "img/img1.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Recife, PE - 2026" },
+  { src: "img/img2.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Recife, PE - 2026" },
+  { src: "img/img3.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Recife, PE - 2026" },
+  { src: "img/img4.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Museu do Ipiranga, SP - 2025" },
+  { src: "img/img5.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Museu do Ipiranga, SP - 2025" },
+  { src: "img/img6.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Porto Seguro, BA - 2026" },
+  { src: "img/img7.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Santos, SP - 2025" },
+  { src: "img/img8.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Santos (Museu do Café), SP - 2025" },
+  { src: "img/img9.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Ouro Preto, MG - 2025" },
+  { src: "img/img10.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Ouro Preto, MG - 2025" },
+  { src: "img/img11.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Ouro Preto, MG - 2025" },
+  { src: "img/img12.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Ouro Preto, MG - 2025" },
+  { src: "img/img13.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Salvador, BA - 2024" },
+  { src: "img/img14.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Salvador, BA - 2024" },
+  { src: "img/img15.png", post: "https://www.instagram.com/maluulopesss/", legenda: "Porto de Galinhas, PE - 2026" }
+];
+
+
+const $ = id => document.getElementById(id);
+
+if (PERFIL.foto) $("avatar").style.backgroundImage = `url("${PERFIL.foto}")`;
+$("bio").textContent = PERFIL.bio;
+$("photoText").textContent = PERFIL.textoFotos;
+$("instaBtn").href = PERFIL.instagram;
+$("chips").innerHTML = PERFIL.habilidades.map(h => `<span>${h}</span>`).join("");
+
+$("projectList").innerHTML = PROJETOS.map(p => `
+  <article class="card reveal">
+    <span class="tag">${p.tag}</span>
+    <h3>${p.nome}</h3>
+    <p>${p.texto}</p>
+    ${p.login ? `<p class="login">${p.login}</p>` : ""}
+    <a class="btn" href="${p.link}" target="_blank" rel="noopener">Abrir projeto ↗</a>
+  </article>`).join("");
+
+$("mural").innerHTML = FOTOS.map((f, i) => {
+  const h = [260, 340, 300, 380, 280, 320][i % 6];
+  return `<a class="photo reveal ${f.src ? "" : "empty"}" href="${f.post}" target="_blank" rel="noopener" style="${f.src ? "" : `height:${h}px`}">
+    ${f.src ? `<img src="${f.src}" alt="${f.legenda}" loading="lazy">` : "adicione sua foto aqui"}
+    <span class="cap">${f.legenda} ↗</span></a>`;
+}).join("");
+
+$("contactBtns").innerHTML =
+  `<a class="btn main" href="${PERFIL.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="btn" href="${PERFIL.instagram}" target="_blank" rel="noopener">Instagram</a>
+   <a class="btn" href="mailto:${PERFIL.email}">E-mail</a>`;
+
+/* brilho que segue o mouse nos cards */
+document.addEventListener("pointermove", e => {
+  document.querySelectorAll(".card").forEach(c => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--x", (e.clientX - r.left) + "px");
+    c.style.setProperty("--y", (e.clientY - r.top) + "px");
+  });
+});
+
+/* animação ao rolar a página */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el); });
+
+/* poeira de galáxia (partículas que flutuam e reagem ao mouse) */
+const cv = $("dust"), ctx = cv.getContext("2d");
+let W, H, mx = 0, my = 0, dots = [];
+function resize() {
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  dots = Array.from({ length: Math.min(160, W / 7) }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 1.6 + .2, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18 - .05,
+    a: Math.random() * .7 + .15, t: Math.random() * 6
+  }));
+}
+addEventListener("resize", resize); resize();
+addEventListener("pointermove", e => { mx = (e.clientX / W - .5) * 30; my = (e.clientY / H - .5) * 30; });
+(function loop() {
+  ctx.clearRect(0, 0, W, H);
+  for (const d of dots) {
+    d.x += d.vx; d.y += d.vy; d.t += .02;
+    if (d.x < 0) d.x = W; if (d.x > W) d.x = 0; if (d.y < 0) d.y = H; if (d.y > H) d.y = 0;
+    const tw = d.a * (.6 + .4 * Math.sin(d.t));           // brilho piscando
+    const px = d.x + mx * d.r, py = d.y + my * d.r;        // parallax
+    ctx.beginPath(); ctx.arc(px, py, d.r, 0, 6.283);
+    ctx.fillStyle = `rgba(190,215,240,${tw})`; ctx.shadowBlur = 8; ctx.shadowColor = "#6fb3e6"; ctx.fill();
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
